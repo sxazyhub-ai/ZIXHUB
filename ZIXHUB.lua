@@ -1,37 +1,57 @@
-local v1 = loadstring(game:HttpGet('https://raw.githubusercontent.com/Nebula-Softworks/Luna-Interface-Suite/refs/heads/main/source.lua', true))()
-local _CreateWindow = v1.CreateWindow
+-- Definir la clave fija
+local fixedKey = "ZIXHUB"
 
-local v3 = {
-    Name = '17 Criminality v1',
-    Subtitle = nil,
-    LogoID = '77782645018929',
-    LoadingEnabled = true,
-    LoadingTitle = '17 Works',
-    LoadingSubtitle = 'By Lyrica',
-    ConfigSettings = {
-        RootFolder = nil,
-        ConfigFolder = 'Big Hub',
-    },
-    KeySystem = true,
-}
+-- Función para verificar la clave
+local function checkKey(inputKey)
+    return inputKey == fixedKey
+end
 
-local v4 = {
-    Title = 'titulo ',
-    Subtitle = 'Key System',
-    Note = 'Best Key System Ever! Also, Please Use A HWID Keysystem like Pelican, Luarmor etc. that provide key strings based on your HWID since putting a simple string is very easy to bypass',
-    SaveInRoot = false,
-    SaveKey = true,
-    Key = {
-        'ZIXHUBonTOP',
-    },
-    SecondAction = {
-        Enabled = true,
-        Type = 'Link',
-        Parameter = '',
-    },
-}
+-- Clave ingresada por el usuario (puedes cambiar esto para probar diferentes claves)
+local userKey = "ZIXHUB" -- Cambia esto a "2" o cualquier otra cosa para probar
 
-local window = _CreateWindow(v3, v4)
+-- Verificar si la clave es correcta
+if checkKey(userKey) then
+    -- Si la clave es correcta, ejecutar el script
+    print("Clave correcta. Ejecutando el script...")
+    -- Aquí puedes poner el script que deseas ejecutar
+    local v1 = loadstring(game:HttpGet('https://raw.githubusercontent.com/Nebula-Softworks/Luna-Interface-Suite/refs/heads/main/source.lua', true))()
+    local _CreateWindow = v1.CreateWindow
+
+    local v3 = {
+        Name = '17 Criminality v1',
+        Subtitle = nil,
+        LogoID = '77782645018929',
+        LoadingEnabled = true,
+        LoadingTitle = '17 Works',
+        LoadingSubtitle = 'By Lyrica',
+        ConfigSettings = {
+            RootFolder = nil,
+            ConfigFolder = 'Big Hub',
+        },
+        KeySystem = false,
+    }
+
+    local v4 = {
+        Title = 'ZIXHUB',
+        Subtitle = 'Key System',
+        Note = 'This is a fixed key.',
+        SaveInRoot = false,
+        SaveKey = true,
+        Key = {
+            fixedKey,
+        },
+        SecondAction = {
+            Enabled = true,
+            Type = 'Link',
+            Parameter = '',
+        },
+    }
+
+    _CreateWindow(v3, v4)
+else
+    -- Si la clave es incorrecta, no hacer nada o mostrar un mensaje
+    print("Clave incorrecta. El script no se ejecutará.")
+end
 local Players = game:GetService("Players")
 local VirtualUser = game:GetService("VirtualUser")
 
